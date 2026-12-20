@@ -22,14 +22,14 @@ function start(reset){
 if(reset&&s&&!confirm('기존 기록을 지우고 처음부터 시작할까요?'))return
 init();audio.resume();if(reset)s={r:0,n:0,notes:[],h:{},time:0,marks:true}
 started=true;render();if(s.n===12)return ending()
-if(reset)popup('프런트에 놓인 편지','<aside>동생에게.\n\n이 호텔에서 내 이름을 찾아 줘. 명부부터 보면 돼. 그날 밤 내가 왜 집에 돌아가지 못했는지 너도 알게 될 거야.\n\n언니 서윤이</aside><article>등 뒤로 현관이 잠겼다. 비상구를 찾아야 한다.\n\n빛나는 지점을 눌러 조사하세요. 화면을 좌우로 밀면 방 전체를 볼 수 있습니다. 수첩에는 발견한 단서와 다음 목표가 기록됩니다. 진행 상황은 이 브라우저에 저장됩니다.</article>'+btn('조사 시작','d.close()'),'2025. 11. 17　 /　23:40')}
+if(reset)popup('프런트에 놓인 편지','<aside>동생에게.\n\n이 호텔에서 내 이름을 찾아 줘. 명부부터 보면 돼. 그날 밤 내가 왜 집에 돌아가지 못했는지 너도 알게 될 거야.\n\n언니 서윤이</aside><article>등 뒤로 현관이 잠겼다. 비상구를 찾아야 한다.\n\n빛나는 지점을 눌러 조사하세요. 화면을 좌우로 밀면 방 전체를 볼 수 있습니다. 수첩에는 발견한 단서와 다음 목표가 기록됩니다. 열쇠와 출입증은 자동으로 사용됩니다. 진행 상황은 이 브라우저에 저장됩니다.</article>'+btn('조사 시작','d.close()'),'2025. 11. 17　 /　23:40')}
 const time=()=>Math.floor(s.time/60)+'분 '+s.time%60+'초'
 setInterval(()=>{if(started&&s.n<12&&!document.hidden){s.time++;if(s.time%5===0)save()}},1000)
 function render(){
 save();main.id='play';rain.gain.value=[.85,.44,.7,.3,.18][s.r]
 main.innerHTML='<nav><strong>'+rooms[s.r]+'</strong>'+s.n+'/12 '+btn('수첩','book()')+btn('표시','toggle()',s.marks?'on':'')+btn('설정','settings()')+'</nav><div id=view><div id=room><img alt="'+rooms[s.r]+'" src="'+s.r+'.webp">'+[...puzzles,...notes].map(([r,name],i)=>r!==s.r?'':'<button aria-label="'+name+'" class="spot '+(i<s.n||s.notes.includes(i)?'done':'')+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%" onclick="inspect('+i+')"></button>').join('')+'</div></div><footer>'+rooms.map((r,i)=>i===0||s.n>=[0,2,4,7,10][i]?btn(r,'go('+i+')',s.r===i?'on':''):'').join('')+'</footer>'
 $('#room').classList.toggle('off',!s.marks);resize()}
-function resize(){let v=$('#view');if(!v)return;$('#room').style.width=Math.min(v.clientHeight*16/9,Math.max(v.clientWidth,v.clientHeight*1.35))+'px';v.scrollLeft=(v.scrollWidth-v.clientWidth)/2}
+function resize(){let v=$('#view');if(!v)return;$('#room').style.width=Math.max(610,Math.min(v.clientHeight*16/9,Math.max(v.clientWidth,v.clientHeight*1.35)))+'px';v.scrollLeft=(v.scrollWidth-v.clientWidth)/2}
 window.onresize=resize
 function toggle(){s.marks=!s.marks;$('#room').classList.toggle('off',!s.marks);$('nav button:nth-of-type(2)').classList.toggle('on',s.marks);save()}
 function go(i){d.close();s.r=i;render();sound(80,.45);if(i===2&&s.n===4){sound(880,.8);sound(880,.8,1)}}
@@ -38,7 +38,7 @@ function book(){
 let p=puzzles[s.n];popup('조사 수첩',(p?btn('다음 조사　'+rooms[p[0]]+' · '+p[1],'go('+p[0]+');inspect('+s.n+')','on'):'')+'<article>추가 증거　'+s.notes.filter(i=>i>=16).length+' / 3</article>'+s.notes.map(i=>'<details><summary>'+notes[i-12][1]+'</summary><aside>'+notes[i-12][2]+'</aside></details>').join('')+puzzles.slice(0,s.n).map(p=>'<details><summary>'+p[1]+'</summary><aside>'+p[6]+'</aside></details>').join('')+'<section>'+btn('조사로 돌아가기','d.close()')+'</section>',time())}
 function inspect(i){
 focusId=i;entry=[];let [x,y]=pos[i],zoom='<div id=zoom style="background-image:url('+s.r+'.webp);background-position:'+x+'% '+y+'%"></div>'
-if(i>=12){let [,name,body]=notes[i-12];if(!s.notes.includes(i)){s.notes.push(i);save();sound(523,.6);render()}return popup(name,zoom+'<aside>'+body+'</aside>',i>=16?'증거 확보':'수첩에 기록됨')}
+if(i>=12){let [,name,body]=notes[i-12];if(!s.notes.includes(i)){s.notes.push(i);save();sound(523,.6);document.querySelectorAll(".spot").forEach(el=>{if(el.getAttribute("aria-label")===name)el.classList.add("done")})}return popup(name,zoom+'<aside>'+body+'</aside>',i>=16?'증거 확보':'수첩에 기록됨')}
 let p=puzzles[i]
 if(i<s.n)return popup(p[1],zoom+'<aside>'+p[6]+'</aside>','조사 완료')
 if(i>s.n)return popup(p[1],zoom+'<article>아직 작동하지 않는다. '+rooms[puzzles[s.n][0]]+'의 '+puzzles[s.n][1]+'부터 조사하자.</article>')
@@ -53,10 +53,11 @@ function hint(){let i=focusId;s.h[i]=Math.min(3,(s.h[i]||0)+1);save();$('#msg').
 function check(){
 let i=focusId,p=puzzles[i];if(i!==s.n)return
 if(entry.join('')!==p[5]){sound(70,.5);$('#msg').textContent='걸쇠가 움직이지 않는다. 단서를 다시 살펴보자.';clearInput();return}
-s.n++;render();navigator.vibrate?.([45,55,100]);[85,165,330,494,659,988].forEach((f,j)=>sound(f,j<2?.2:1.5,j*.115))
+let offset=#view.scrollLeft;s.n++;render();#view.scrollLeft=offset;navigator.vibrate?.([45,55,100]);[85,165,330,494,659,988].forEach((f,j)=>sound(f,j<2?.2:1.5,j*.115))
 if(i===11)return ending()
 let next=puzzles[s.n][0];popup(p[1]+' 해제','<aside>'+p[6]+'</aside><section>'+btn(next!==s.r?rooms[next]+' 이동　→':'계속 조사하기',next!==s.r?'go('+next+')':'d.close()','on')+'</section>','해결　'+s.n+' / 12');d.className='win'}
 function ending(){
 let n=s.notes.filter(i=>i>=16).length,k=n===3?2:n?1:0
 popup(['일반 엔딩 · 퇴실','진 엔딩 · 1면 기사','히든 엔딩 · 두 사람의 아침'][k],'<article>'+['문이 열렸다. 나는 비가 그친 길을 혼자 걸었다. 점검표 한 장만으로는 누구의 지시였는지 밝힐 수 없었다. 호텔은 다음 주 철거됐다.','점검표와 함께 건넨 증거가 실마리가 됐다. 일주일 뒤 신문 1면에 호텔의 비상구 폐쇄 사건이 실렸다. 기사 맨 아래, 언니의 이름이 있었다.','서명과 사진, 등기 기록이 한 줄로 이어졌다. 편집국은 27년 전 묻어 버린 기사를 마침내 인쇄했다.\n\n새벽 첫차에서 여자가 내렸다. 낯선 흰 머리, 익숙한 걸음걸이.\n“언니, 체크아웃이 너무 늦었잖아.”'][k]+'</article><aside>'+time()+'　 /　12개 해결\n힌트 '+Object.values(s.h).reduce((a,b)=>a+b,0)+'회　 /　추가 증거 '+n+'개</aside><section>'+btn('시작 화면','title()')+'</section>','HOTEL MIREN　 /　탈출 성공')}
 title()
+
