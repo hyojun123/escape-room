@@ -53,11 +53,12 @@ function hint(){let i=focusId;s.h[i]=Math.min(3,(s.h[i]||0)+1);save();$('#msg').
 function check(){
 let i=focusId,p=puzzles[i];if(i!==s.n)return
 if(entry.join('')!==p[5]){sound(70,.5);$('#msg').textContent='걸쇠가 움직이지 않는다. 단서를 다시 살펴보자.';clearInput();return}
-let offset=#view.scrollLeft;s.n++;render();#view.scrollLeft=offset;navigator.vibrate?.([45,55,100]);[85,165,330,494,659,988].forEach((f,j)=>sound(f,j<2?.2:1.5,j*.115))
+let offset=$("#view").scrollLeft;s.n++;render();$("#view").scrollLeft=offset;navigator.vibrate?.([45,55,100]);[85,165,330,494,659,988].forEach((f,j)=>sound(f,j<2?.2:1.5,j*.115))
 if(i===11)return ending()
 let next=puzzles[s.n][0];popup(p[1]+' 해제','<aside>'+p[6]+'</aside><section>'+btn(next!==s.r?rooms[next]+' 이동　→':'계속 조사하기',next!==s.r?'go('+next+')':'d.close()','on')+'</section>','해결　'+s.n+' / 12');d.className='win'}
 function ending(){
 let n=s.notes.filter(i=>i>=16).length,k=n===3?2:n?1:0
 popup(['일반 엔딩 · 퇴실','진 엔딩 · 1면 기사','히든 엔딩 · 두 사람의 아침'][k],'<article>'+['문이 열렸다. 나는 비가 그친 길을 혼자 걸었다. 점검표 한 장만으로는 누구의 지시였는지 밝힐 수 없었다. 호텔은 다음 주 철거됐다.','점검표와 함께 건넨 증거가 실마리가 됐다. 일주일 뒤 신문 1면에 호텔의 비상구 폐쇄 사건이 실렸다. 기사 맨 아래, 언니의 이름이 있었다.','서명과 사진, 등기 기록이 한 줄로 이어졌다. 편집국은 27년 전 묻어 버린 기사를 마침내 인쇄했다.\n\n새벽 첫차에서 여자가 내렸다. 낯선 흰 머리, 익숙한 걸음걸이.\n“언니, 체크아웃이 너무 늦었잖아.”'][k]+'</article><aside>'+time()+'　 /　12개 해결\n힌트 '+Object.values(s.h).reduce((a,b)=>a+b,0)+'회　 /　추가 증거 '+n+'개</aside><section>'+btn('시작 화면','title()')+'</section>','HOTEL MIREN　 /　탈출 성공')}
 title()
+
 
