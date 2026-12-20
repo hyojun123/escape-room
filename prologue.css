@@ -1,0 +1,165 @@
+#intro {
+  overflow-y: auto;
+  background: #080909;
+  isolation: isolate;
+  --brass: #e8c38a;
+}
+#title {overflow-y:auto}
+#title > div {margin-block:auto}
+#title button {margin-block:4px}
+#play .pan {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+  border:0;
+  font:34px Georgia,serif;
+  padding:0;
+  width:36px;
+  height:64px;
+  color:#f0d4a2;
+  background:linear-gradient(90deg,#080909cd,transparent);
+  text-shadow:0 0 5px black;
+}
+#play .pan.right {right:0;background:linear-gradient(-90deg,#080909cd,transparent)}
+#play .pan.left {left:0}
+@media (max-width:620px) {
+  #title > div {text-shadow:0 1px 5px #000}
+  #title::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent,#04070880 50%,transparent);
+    pointer-events:none;
+  }
+  #title > div {position:relative}
+}
+#intro .still, #intro .still::after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+#intro .still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  animation: develop .65s ease-out, drift 20s ease-out forwards;
+}
+#intro .still::after {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(90deg,#080909f7,#080909cf 30%,#08090932 68%,transparent),
+              linear-gradient(#07090b77,transparent 25%,transparent 70%,#080909de);
+}
+#intro .frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: max(12px,4vh) 7vw max(18px,5vh);
+  gap: 24px;
+}
+#intro header, #intro .transport, #intro .reel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#intro header {
+  color: var(--brass);
+  font: 21px Georgia,serif;
+  letter-spacing: .16em;
+}
+.crest {font-size: .7em;vertical-align: .12em}
+#intro button {
+  font: 14px system-ui;
+  color: #efe4d4;
+  padding: 10px;
+  background: transparent;
+  border: 0;
+  text-shadow: 0 2px 4px #000;
+}
+#intro button:hover {color:var(--brass)}
+#intro .advance {
+  padding: 10px 0 10px 6px;
+  border-bottom: 1px solid #c2975e99;
+  font: 18px Batang,serif;
+  color: var(--brass);
+}
+#intro .advance::after {content:'⟶';margin-left:18px}
+#intro .advance:hover {border-color:var(--brass)}
+#intro .reel i {
+  display:block;
+  height: 1px;
+  width: clamp(12px,2.5vw,36px);
+  background: #eee3cd55;
+}
+#intro .reel .current {background:var(--brass);height:3px}
+#intro .narration {
+  margin: auto 0;
+  max-width: min(29em,48vw);
+  font-size: clamp(17px,1.37vw,22px);
+  color: #f4ecdc;
+  text-shadow: 0 2px 6px #080909;
+  animation: develop .5s ease-out;
+  outline: none;
+}
+#intro h2 {
+  font-size: clamp(30px,3.35vw,57px);
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  margin: .42em 0 .78em;
+}
+#intro p {white-space:pre-line;margin:.85em 0 0;line-height:1.85}
+#intro small {color:var(--brass);letter-spacing:.07em}
+.first-look {
+  position:absolute;
+  pointer-events:none;
+  top:68px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  width:min(100%,620px);
+  padding:12px;
+  background:radial-gradient(ellipse,#080909f7 40%,transparent 74%);
+  font:14px/1.7 system-ui;
+  text-shadow:0 1px 4px #000;
+  animation: develop .4s, develop 1s 9s reverse forwards;
+}
+.first-look b {color:#f4ce8e}
+@keyframes develop {from {opacity:0} to {opacity:1}}
+@keyframes drift {from {transform:scale(1)} to {transform:scale(1.055)}}
+@media (orientation:portrait), (max-width:760px) {
+  #intro .still {height:54dvh}
+  #intro .still::after {background:linear-gradient(#08090999,transparent 30%,transparent 50%,#080909)}
+  #intro .frame {padding: 12px 6vw max(18px,env(safe-area-inset-bottom));gap:14px}
+  #intro .narration {margin:auto 0;max-width:100%;padding-top: min(30dvh,32vw);font-size:clamp(16px,2.65vw,20px)}
+  #intro p {line-height:1.68;margin-top:.65em}
+  #intro small {font-size:12px}
+  #intro h2 {margin:.24em 0 .4em}
+  #intro .advance {font-size:16px}
+  #intro .advance::after {margin-left:7px;content:'→'}
+  .first-look {font-size:12px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #intro .frame {padding:4px 4vw 12px;gap:4px}
+  #intro .narration {max-width:74%;padding:0;font-size:15px}
+  #intro p {line-height:1.45;margin:.4em 0}
+  #intro h2 {margin:0;font-size:25px}
+  #intro .still {height:100%}
+  #intro .still::after {background:linear-gradient(90deg,#080909f7,#080909bd 62%,transparent)}
+  .first-look {font-size:12px;top:44px}
+}
+@media (max-height:670px) and (orientation:portrait) {
+  #intro .frame {gap:6px;padding:4px 5vw 10px}
+  #intro .still {height:41dvh}
+  #intro .narration {padding-top:10vh;font-size:15px}
+  #intro h2 {font-size:24px}
+  #intro p {line-height:1.5;margin-top:.5em}
+  #intro .advance {font-size:15px}
+  #intro .reel {gap:5px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #intro .still img,#intro .narration {animation:none}
+}
